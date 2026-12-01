@@ -1,7 +1,8 @@
 # User environment: command-line tools, pinned by flake.lock.
-# Dotfiles are still linked by stow (./link.sh), not by home-manager.
 { pkgs, user, ... }:
 {
+  imports = [ ./dotfiles.nix ];
+
   home.username = user;
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "26.05";

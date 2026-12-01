@@ -12,7 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Work-specific overlay, kept out of this public repo.
-    # Not read yet: dotfiles are still linked by stow from the submodule.
     private = {
       url = "git+ssh://git@github.com/felixscherz/private.git?ref=main";
       flake = false;
@@ -39,6 +38,8 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            # Move aside files home-manager would replace, such as leftover stow links.
+            home-manager.backupFileExtension = "before-home-manager";
             home-manager.extraSpecialArgs = { inherit user private; };
             home-manager.users.${user} = import ./nix/home.nix;
           }

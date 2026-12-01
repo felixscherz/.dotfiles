@@ -38,7 +38,6 @@ if command -v nix &>/dev/null; then
 	done
 fi
 
-"$(dirname "$0")/link.sh"
 
 cat <<'EOF'
 

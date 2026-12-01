@@ -14,4 +14,3 @@ elif is_linux; then
     curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n
 fi
 
-"$(dirname "$0")/link.sh"
