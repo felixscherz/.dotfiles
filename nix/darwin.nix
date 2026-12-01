@@ -29,21 +29,35 @@
   programs.zsh.enableCompletion = false;
   programs.zsh.promptInit = "";
 
+  # Settings changed from the macOS defaults on this machine.
+  system.defaults = {
+    dock.autohide = true;
+    dock.tilesize = 36;
+    NSGlobalDomain.AppleInterfaceStyle = "Dark";
+    NSGlobalDomain._HIHideMenuBar = false;
+    finder.FXPreferredViewStyle = "Nlsv";
+  };
+
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
   # GUI apps stay with Homebrew: nix-darwin owns the list, brew installs and updates.
   homebrew = {
     enable = true;
-    # "none" leaves undeclared formulae and casks alone.
-    # Switch to "zap" once these lists are complete.
-    onActivation.cleanup = "none";
+    # Uninstall formulae and casks not listed here, and remove their app data.
+    onActivation.cleanup = "zap";
     taps = [
       "nikitabobko/tap"
       "jackielii/tap"
+      "sourcemeta/apps"
+      # Own tap (yaait); nothing installed from it, kept so cleanup does not untap it.
+      "felixscherz/tap"
     ];
     # podman manages its VM through Homebrew's vfkit and gvproxy.
+    # ollama and tailscale: CLIs next to their app casks.
     brews = [
       "podman"
+      "ollama"
+      "tailscale"
     ];
     casks = [
       "nikitabobko/tap/aerospace"
@@ -67,7 +81,7 @@
       "google-drive"
       "handy"
       "hoppscotch"
-      "jsonschema"
+      "sourcemeta/apps/jsonschema"
       "karabiner-elements"
       "lm-studio"
       "obs"

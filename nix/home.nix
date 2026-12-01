@@ -69,6 +69,7 @@
     # linters and checks
     pre-commit
     actionlint
+    shellcheck
     yamllint
     check-jsonschema
     semgrep
@@ -92,6 +93,7 @@
     typst
     treemd
     gifski
+    ffmpeg
 
     # misc
     # Not started as services: neither was running under Homebrew.
