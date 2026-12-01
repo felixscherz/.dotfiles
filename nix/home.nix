@@ -54,7 +54,9 @@
     llvm
     llvmPackages.clang-tools
     uv
-    fnm
+    nodejs_24
+    # rustup still manages the toolchains in ~/.rustup.
+    rustup
     go
     bun
     bazelisk

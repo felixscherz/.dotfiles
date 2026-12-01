@@ -10,12 +10,15 @@
     PIP_REQUIRE_VIRTUALENV = "true";
     BUN_INSTALL = "${config.home.homeDirectory}/.bun";
     HOMEBREW_NO_ENV_HINTS = "1";
+    # Nix's Node lives in the read-only store, so global npm installs go here.
+    NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.local/share/npm";
   };
 
   # Ahead of the Nix profiles: tools that install themselves into the home directory.
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/.local/scripts"
+    "$HOME/.local/share/npm/bin"
     "$HOME/.cargo/bin"
     "$HOME/go/bin"
     "$HOME/.bun/bin"
@@ -81,10 +84,6 @@
       HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
       zstyle ':history-substring-search:highlight' found 'fg=green,bold'
       unsetopt autocd
-
-      # Node.js versions per project, from .node-version / .nvmrc.
-      export FNM_DIR="$XDG_CONFIG_HOME/fnm"
-      eval "$(fnm env --use-on-cd --shell zsh)"
 
       [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
