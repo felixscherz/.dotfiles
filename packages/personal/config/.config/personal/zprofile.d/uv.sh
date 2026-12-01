@@ -1,1 +1,0 @@
-addToPathFront "$HOME/.local/bin"

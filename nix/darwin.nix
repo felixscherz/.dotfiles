@@ -19,6 +19,16 @@
     extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
   };
 
+  # Homebrew after the Nix profiles, so Nix-managed tools win.
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
+  ];
+
+  # home-manager sets up completion and the prompt for the user's zsh.
+  programs.zsh.enableCompletion = false;
+  programs.zsh.promptInit = "";
+
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
   # GUI apps stay with Homebrew: nix-darwin owns the list, brew installs and updates.

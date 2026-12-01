@@ -1,1 +1,0 @@
-export WATSON_DIR=$XDG_CONFIG_HOME/watson

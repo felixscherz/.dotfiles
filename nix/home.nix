@@ -1,7 +1,10 @@
 # User environment: command-line tools, pinned by flake.lock.
 { pkgs, user, ... }:
 {
-  imports = [ ./dotfiles.nix ];
+  imports = [
+    ./dotfiles.nix
+    ./zsh.nix
+  ];
 
   home.username = user;
   home.homeDirectory = "/Users/${user}";
@@ -9,7 +12,6 @@
 
   home.packages = with pkgs; [
     # shell and core utilities
-    zsh
     curl
     tree
     watch
@@ -20,7 +22,6 @@
     btop
     stow
     tmux
-    direnv
     fd
     fzf
     ripgrep

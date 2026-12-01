@@ -27,7 +27,7 @@ in
     ".tmux.conf.local".source = ../packages/tmux/config/.tmux.conf.local;
     ".local/scripts".source = ../packages/bin/config/.local/scripts;
   }
-  // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     ".skhdrc".source = ../packages/skhd/config/.skhdrc;
     ".finicky.js".source = "${private}/finicky/.finicky.js";
   };
@@ -51,7 +51,7 @@ in
     # submodule, and home-manager must replace that link rather than write through it.
     "zsh".source = "${private}/zsh/.config/zsh";
   }
-  // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     "aerospace".source = live "aerospace/config/.config/aerospace";
     "sketchybar".source = live "sketchybar/config/.config/sketchybar";
     # Karabiner rewrites karabiner.json and keeps backups beside it.
