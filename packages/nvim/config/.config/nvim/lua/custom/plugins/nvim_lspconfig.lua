@@ -134,6 +134,13 @@ return {
 		-- Go. Computed once and reused for the enable loop below.
 		local available_servers = require("custom.mason_requirements").filter(servers)
 
+		-- servers mason cannot install (e.g. nil has no mason package); they come from
+		-- the system (nix profile, see packages/nvim/install.sh) and are enabled only
+		-- when their executable is on PATH.
+		local system_servers = {
+			nil_ls = "nil",
+		}
+
 		require("mason-lspconfig").setup({
 			ensure_installed = available_servers,
 			automatic_enable = false,
@@ -165,6 +172,16 @@ return {
 			vim.lsp.config(server, opts)
 			vim.lsp.enable(server)
 			::continue::
+		end
+
+		for server, executable in pairs(system_servers) do
+			if vim.fn.executable(executable) == 1 then
+				vim.lsp.config(server, {
+					on_attach = on_attach,
+					capabilities = require("blink.cmp").get_lsp_capabilities(capabilities),
+				})
+				vim.lsp.enable(server)
+			end
 		end
 
 		opts = {

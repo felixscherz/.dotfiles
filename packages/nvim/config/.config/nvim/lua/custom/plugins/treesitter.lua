@@ -20,6 +20,7 @@ return {
 			"toml",
 			"bash",
 			"terraform",
+			"nix",
 			"sql",
 			"diff",
 			"comment",

@@ -25,6 +25,7 @@ return {
 			markdown = { "prettier" },
 			bzl = { "buildifier" },
 			rust = { "rustfmt" },
+			nix = { "nixfmt" },
 			go = { "goimports", "gofumpt" },
 			terraform = { "terraform_fmt" },
 			["terraform-vars"] = { "terraform_fmt" },
