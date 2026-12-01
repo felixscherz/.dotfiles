@@ -23,10 +23,8 @@ fi
 alias man='MANWIDTH=$((COLUMNS > 120 ? 120 : COLUMNS)) man'
 alias cdfd='change_directory_fuzzy'
 alias gitroot='cd $(git rev-parse --show-toplevel)'
-alias watch-citrix="watch find ~/Downloads/ -type f -name 'Q*.ica' -exec open {} '\;'"
 alias python="python3"
 alias pip="pip3"
-alias opencode-work='XDG_DATA_HOME=~/.local/share/opencode-work opencode'
 alias nvimty='NVIM_USE_TY=1 nvim'
 
 
@@ -52,6 +50,9 @@ fpath+=~/.zfunc; autoload -Uz compinit; compinit
 # opencode
 export PATH=/Users/felixscherz/.opencode/bin:$PATH
 
+# Work-specific config lives in the private overlay (packages/private/zsh),
+# so a clone without the submodule still gets a working shell.
+[[ -r ~/.config/zsh/private.zsh ]] && source ~/.config/zsh/private.zsh
 
 unsetopt autocd
 
