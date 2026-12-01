@@ -39,7 +39,8 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            # Move aside files home-manager would replace, such as leftover stow links.
+            # Move aside real files home-manager would replace. Symlinks are not moved:
+            # a differing one, such as a leftover stow link, fails activation.
             home-manager.backupFileExtension = "before-home-manager";
             home-manager.extraSpecialArgs = { inherit user private; };
             home-manager.users.${user} = import ./nix/home.nix;
