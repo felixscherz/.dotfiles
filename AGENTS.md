@@ -1,14 +1,12 @@
 # AGENTS.md
 
 ## Build/Install/Lint Commands
-- **Install all**: `./install.sh`
-- **Install specific**: `./install.sh nvim zsh tmux`
-- **Link only**: `./link.sh` (all) or `./link.sh nvim zsh` - symlinks without installing software
-- **Remove symlinks**: `./unlink.sh` (all) or `./unlink.sh nvim zsh` - to move the repo: `unlink.sh`, move, `link.sh`
-- **macOS system (nix-darwin)**: `sudo darwin-rebuild switch --flake .#macbook` - CLI tools (`nix/home.nix`), Homebrew casks and fonts (`nix/darwin.nix`); check first with `darwin-rebuild build --flake .#macbook`
-- **Update pinned versions**: `nix flake update`, then rebuild
+- **Apply (macOS)**: `sudo darwin-rebuild switch --flake .#macbook`; check first with `darwin-rebuild build --flake .#macbook`
+- **Apply (Linux)**: `nix run home-manager -- switch --flake .#linux`
+- **Update pinned versions**: `nix flake update`, then apply; `nix flake update private` after pushing the private repo
 - **Lint/Format**: `pre-commit run --all-files` (runs stylua, yamlfmt, yaml/whitespace checks)
 - **Format Lua only**: `stylua packages/nvim/config/.config/nvim/`
+- **Format Nix**: `nixfmt flake.nix nix/*.nix`
 
 ## Code Style
 
@@ -26,10 +24,11 @@
 - Follow Conventional Commits format (enforced by commitizen)
 
 ## Structure
-- `packages/<name>/config/` — stow source (symlinked to $HOME)
-- GNU Stow links entries from each package's `config/` directory into the target. Changes below an already-symlinked directory are available immediately; adding a new top-level entry may require rerunning `./install.sh <name>` to create its symlink.
-- `packages/<name>/install.sh` - installs dependencies, then runs `link.sh`
-- `packages/<name>/link.sh` - the package's only stow calls; honours `$STOW_ACTION` so `unlink.sh` can reuse it
-- `lib.sh` — shared helpers (install_package, stow_it, is_macos, etc.)
-- `packages.txt` — ordered list of packages for full install
-- `flake.nix`, `nix/` — nix-darwin and home-manager; on macOS they own installed software, stow still links the dotfiles. Flakes only see git-tracked files: `git add` new files before building
+- `flake.nix` — inputs pinned in `flake.lock`; `darwinConfigurations.macbook` and `homeConfigurations.linux`
+- `nix/darwin.nix` — macOS system: Nix settings, PATH, fonts, `system.defaults`, Homebrew taps, brews and casks. Cleanup is `zap`: anything installed with Homebrew but not listed here is removed on the next switch
+- `nix/home.nix` — user packages from nixpkgs, shared by macOS and Linux
+- `nix/zsh.nix` — session variables, PATH, and zsh with oh-my-zsh and plugins
+- `nix/dotfiles.nix` — links `packages/<name>/config/` files into `$HOME`. `live` links point into this checkout, so edits apply at once; the rest are store copies that change on the next switch. A new file needs an entry here
+- `packages/<name>/config/` — the config files themselves, laid out as under `$HOME`
+- `packages/private/` — ignored local clone of the private repo. Home-manager reads the `private` flake input, so changes there need a push and `nix flake update private`
+- Flakes only see git-tracked files: `git add` new files before building

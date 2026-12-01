@@ -4,28 +4,18 @@ configuration for the tools I use
 
 ## install
 
-Install the configuration by running
+Everything is a Nix flake, pinned by `flake.lock`.
+[home-manager](https://github.com/nix-community/home-manager) installs the command-line tools
+and links the dotfiles from `packages/<name>/config/`.
+On macOS, [nix-darwin](https://github.com/nix-darwin/nix-darwin) runs home-manager
+and also owns the system settings and the Homebrew casks for GUI apps.
+Both need [Nix](https://nixos.org/download/) installed first,
+and SSH access to the private repo, which is a flake input.
 
-```sh
-./install.sh
-```
+### macOS
 
-which will bootstrap [ansible](https://ansible.com) and install everything.
-
-`./link.sh` only creates the symlinks, without installing software, and
-`./unlink.sh` removes them again. Installed software is kept. Both take package
-names (`./link.sh nvim zsh`) and default to every package. To move the repo,
-run `./unlink.sh`, move it, then run `./link.sh` from the new location.
-
-### macOS with nix-darwin
-
-On macOS, [nix-darwin](https://github.com/nix-darwin/nix-darwin) installs the software,
-pinned by `flake.lock`:
-command-line tools from nixpkgs (`nix/home.nix`),
-and GUI apps as Homebrew casks (`nix/darwin.nix`).
-Stow still links the dotfiles, so run `./link.sh` afterwards.
-
-The first switch needs nix-darwin from the network:
+The first switch needs nix-darwin from the network,
+and the `/etc` files it takes over moved aside:
 
 ```sh
 sudo mv /etc/zshrc /etc/zshrc.before-nix-darwin
@@ -34,8 +24,29 @@ sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
 sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#macbook
 ```
 
-After that, `sudo darwin-rebuild switch --flake .#macbook` applies changes,
-and `nix flake update` moves the pins forward.
+After that, `sudo darwin-rebuild switch --flake .#macbook` applies changes.
+
+### Linux
+
+```sh
+nix --extra-experimental-features 'nix-command flakes' run home-manager -- switch --flake .#linux
+```
+
+### Updating
+
+`nix flake update` moves every pin forward;
+apply afterwards.
+The repo is expected at `~/workspaces/personal/.dotfiles`,
+because live-edited configs link into that checkout.
+
+### Not installed by the flake
+
+- [opencode](https://opencode.ai), which updates itself:
+  `curl -fsSL https://opencode.ai/install | bash`
+- [kitty](https://sw.kovidgoyal.net/kitty/) on macOS:
+  `curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n`
+- A default Python: `uv python install --default 3.13`
+- Rust toolchains: `rustup default stable`
 
 Agent skills live in their own repository,
 [felixscherz/skills](https://github.com/felixscherz/skills). Install them after

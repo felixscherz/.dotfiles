@@ -20,6 +20,7 @@
 
   outputs =
     {
+      nixpkgs,
       nix-darwin,
       home-manager,
       private,
@@ -43,6 +44,19 @@
             home-manager.extraSpecialArgs = { inherit user private; };
             home-manager.users.${user} = import ./nix/home.nix;
           }
+        ];
+      };
+
+      # Linux machines without NixOS: standalone home-manager, same user environment.
+      homeConfigurations.linux = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        extraSpecialArgs = { inherit user private; };
+        modules = [
+          ./nix/home.nix
+          { programs.home-manager.enable = true; }
         ];
       };
     };

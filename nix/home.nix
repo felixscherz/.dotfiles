@@ -1,5 +1,13 @@
 # User environment: command-line tools, pinned by flake.lock.
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
+let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+in
 {
   imports = [
     ./dotfiles.nix
@@ -7,7 +15,7 @@
   ];
 
   home.username = user;
-  home.homeDirectory = "/Users/${user}";
+  home.homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
   home.stateVersion = "26.05";
 
   # Sets JAVA_HOME.
@@ -16,92 +24,103 @@
     package = pkgs.jdk21;
   };
 
-  home.packages = with pkgs; [
-    # shell and core utilities
-    curl
-    tree
-    watch
-    parallel
-    socat
-    mosh
-    htop
-    btop
-    stow
-    tmux
-    fd
-    fzf
-    ripgrep
-    jq
-    csvlens
-    hyperfine
-    duti
+  home.packages =
+    with pkgs;
+    [
+      # shell and core utilities
+      curl
+      tree
+      watch
+      parallel
+      socat
+      mosh
+      htop
+      btop
+      stow
+      tmux
+      fd
+      fzf
+      ripgrep
+      jq
+      csvlens
+      hyperfine
 
-    # git
-    git
-    gh
-    glab
-    delta
-    difftastic
-    git-filter-repo
+      # git
+      git
+      gh
+      glab
+      delta
+      difftastic
+      git-filter-repo
 
-    # editor
-    neovim
-    tree-sitter
-    nil
-    nixfmt
+      # editor
+      neovim
+      tree-sitter
+      nil
+      nixfmt
 
-    # languages and build tools
-    llvm
-    llvmPackages.clang-tools
-    uv
-    nodejs_24
-    # rustup still manages the toolchains in ~/.rustup.
-    rustup
-    go
-    bun
-    bazelisk
-    cmake
-    ninja
-    just
-    ktlint
-    cargo-nextest
+      # languages and build tools
+      llvm
+      llvmPackages.clang-tools
+      uv
+      nodejs_24
+      # rustup still manages the toolchains in ~/.rustup.
+      rustup
+      go
+      bun
+      bazelisk
+      cmake
+      ninja
+      just
+      ktlint
+      cargo-nextest
 
-    # linters and checks
-    pre-commit
-    actionlint
-    shellcheck
-    yamllint
-    check-jsonschema
-    semgrep
-    syft
+      # linters and checks
+      pre-commit
+      actionlint
+      shellcheck
+      yamllint
+      check-jsonschema
+      semgrep
+      syft
 
-    # cloud and containers
-    awscli2
-    aws-nuke
-    terraform
-    kubectl
-    kubernetes-helm
-    k9s
-    docker-client
-    docker-compose
-    podman-compose
-    frp
-    wireguard-tools
+      # cloud and containers
+      awscli2
+      aws-nuke
+      terraform
+      kubectl
+      kubernetes-helm
+      k9s
+      docker-client
+      docker-compose
+      podman-compose
+      frp
+      wireguard-tools
 
-    # documents and media
-    pandoc
-    typst
-    treemd
-    gifski
-    ffmpeg
+      # documents and media
+      pandoc
+      typst
+      treemd
+      gifski
+      ffmpeg
 
-    # misc
-    # Not started as services: neither was running under Homebrew.
-    # Enable with services.syncthing (home-manager) or services.sketchybar (nix-darwin).
-    syncthing
-    sketchybar
-    watson
-    bitwarden-cli
-    llama-cpp
-  ];
+      # misc
+      # Not started as a service: it was not running under Homebrew.
+      # Enable with services.syncthing.
+      syncthing
+      watson
+      bitwarden-cli
+      llama-cpp
+    ]
+    ++ lib.optionals isDarwin [
+      duti
+      # Not started as a service: it was not running under Homebrew.
+      # Enable with services.sketchybar in nix-darwin.
+      sketchybar
+    ]
+    ++ lib.optionals (!isDarwin) [
+      # macOS gets these from the Xcode command line tools.
+      gcc
+      gnumake
+    ];
 }

@@ -1,5 +1,10 @@
 # Login environment and interactive zsh, in place of .zprofile, zprofile.d and antigen.
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   home.sessionVariables = {
     XDG_CONFIG_HOME = config.xdg.configHome;
@@ -24,6 +29,8 @@
     "$HOME/.bun/bin"
     "$HOME/.opencode/bin"
     "$HOME/.local/share/sonarqube-cli/bin"
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     "/Applications/kitty.app/Contents/MacOS"
     "/Applications/Obsidian.app/Contents/MacOS"
   ];
