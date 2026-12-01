@@ -43,14 +43,11 @@
       "felixkratz/formulae"
     ];
     # Formulae that stay with Homebrew for now:
-    # sketchybar, syncthing and podman run as brew services or machines,
-    # and llvm and openjdk@21 are referenced by /opt/homebrew paths in zprofile.d.
+    # sketchybar, syncthing and podman run as brew services or machines.
     brews = [
       "felixkratz/formulae/sketchybar"
       "syncthing"
       "podman"
-      "llvm"
-      "openjdk@21"
     ];
     casks = [
       "nikitabobko/tap/aerospace"

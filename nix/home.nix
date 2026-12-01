@@ -10,6 +10,12 @@
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "26.05";
 
+  # Sets JAVA_HOME.
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk21;
+  };
+
   home.packages = with pkgs; [
     # shell and core utilities
     curl
@@ -45,6 +51,8 @@
     nixfmt
 
     # languages and build tools
+    llvm
+    llvmPackages.clang-tools
     uv
     fnm
     go

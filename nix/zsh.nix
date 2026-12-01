@@ -10,12 +10,6 @@
     PIP_REQUIRE_VIRTUALENV = "true";
     BUN_INSTALL = "${config.home.homeDirectory}/.bun";
     HOMEBREW_NO_ENV_HINTS = "1";
-
-    # Homebrew paths, until llvm and openjdk@21 move to nixpkgs.
-    JAVA_HOME = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home";
-    LDFLAGS = "-L/opt/homebrew/opt/llvm/lib";
-    CPPFLAGS = "-I/opt/homebrew/opt/llvm/include";
-    CC = "/opt/homebrew/opt/llvm/bin/clang";
   };
 
   # Ahead of the Nix profiles: tools that install themselves into the home directory.
