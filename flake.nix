@@ -14,7 +14,7 @@
     # Work-specific overlay, kept out of this public repo.
     # Not read yet: dotfiles are still linked by stow from the submodule.
     private = {
-      url = "git+ssh://git@github.com/felixscherz/private.git";
+      url = "git+ssh://git@github.com/felixscherz/private.git?ref=main";
       flake = false;
     };
   };
