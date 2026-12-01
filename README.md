@@ -17,6 +17,26 @@ which will bootstrap [ansible](https://ansible.com) and install everything.
 names (`./link.sh nvim zsh`) and default to every package. To move the repo,
 run `./unlink.sh`, move it, then run `./link.sh` from the new location.
 
+### macOS with nix-darwin
+
+On macOS, [nix-darwin](https://github.com/nix-darwin/nix-darwin) installs the software,
+pinned by `flake.lock`:
+command-line tools from nixpkgs (`nix/home.nix`),
+and GUI apps as Homebrew casks (`nix/darwin.nix`).
+Stow still links the dotfiles, so run `./link.sh` afterwards.
+
+The first switch needs nix-darwin from the network:
+
+```sh
+sudo mv /etc/zshrc /etc/zshrc.before-nix-darwin
+sudo mv /etc/bashrc /etc/bashrc.before-nix-darwin
+sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
+sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#macbook
+```
+
+After that, `sudo darwin-rebuild switch --flake .#macbook` applies changes,
+and `nix flake update` moves the pins forward.
+
 Agent skills live in their own repository,
 [felixscherz/skills](https://github.com/felixscherz/skills). Install them after
 the dotfiles, following that repository's README.

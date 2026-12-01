@@ -1,0 +1,87 @@
+# User environment: command-line tools, pinned by flake.lock.
+# Dotfiles are still linked by stow (./link.sh), not by home-manager.
+{ pkgs, user, ... }:
+{
+  home.username = user;
+  home.homeDirectory = "/Users/${user}";
+  home.stateVersion = "26.05";
+
+  home.packages = with pkgs; [
+    # shell and core utilities
+    zsh
+    curl
+    tree
+    watch
+    parallel
+    socat
+    mosh
+    htop
+    btop
+    stow
+    direnv
+    fd
+    fzf
+    ripgrep
+    jq
+    csvlens
+    hyperfine
+    duti
+
+    # git
+    git
+    gh
+    glab
+    delta
+    difftastic
+    git-filter-repo
+
+    # editor
+    neovim
+    tree-sitter
+    nil
+    nixfmt
+
+    # languages and build tools
+    uv
+    fnm
+    go
+    bun
+    bazelisk
+    cmake
+    ninja
+    just
+    ktlint
+
+    # linters and checks
+    pre-commit
+    actionlint
+    yamllint
+    check-jsonschema
+    semgrep
+    syft
+
+    # cloud and containers
+    awscli2
+    aws-nuke
+    terraform
+    kubectl
+    kubernetes-helm
+    k9s
+    docker-client
+    docker-compose
+    podman-compose
+    frp
+    wireguard-tools
+
+    # documents and media
+    pandoc
+    typst
+    treemd
+    gifski
+
+    # misc
+    watson
+    bitwarden-cli
+    llama-cpp
+  ];
+}
