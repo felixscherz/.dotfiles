@@ -92,6 +92,10 @@
     gifski
 
     # misc
+    # Not started as services: neither was running under Homebrew.
+    # Enable with services.syncthing (home-manager) or services.sketchybar (nix-darwin).
+    syncthing
+    sketchybar
     watson
     bitwarden-cli
     llama-cpp

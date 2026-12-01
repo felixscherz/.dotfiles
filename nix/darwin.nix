@@ -40,13 +40,9 @@
     taps = [
       "nikitabobko/tap"
       "jackielii/tap"
-      "felixkratz/formulae"
     ];
-    # Formulae that stay with Homebrew for now:
-    # sketchybar, syncthing and podman run as brew services or machines.
+    # podman manages its VM through Homebrew's vfkit and gvproxy.
     brews = [
-      "felixkratz/formulae/sketchybar"
-      "syncthing"
       "podman"
     ];
     casks = [
