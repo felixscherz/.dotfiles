@@ -18,6 +18,7 @@
     htop
     btop
     stow
+    tmux
     direnv
     fd
     fzf
@@ -51,6 +52,7 @@
     ninja
     just
     ktlint
+    cargo-nextest
 
     # linters and checks
     pre-commit
