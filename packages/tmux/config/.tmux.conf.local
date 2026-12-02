@@ -400,6 +400,13 @@ set -g @tokyo-night-tmux_active_terminal_icon 
 set -g @tokyo-night-tmux_window_tidy_icons 0
 set -g @tokyo-night-tmux_window_id_style none
 
+# Right-hand widgets: list only the ones shown, since the theme otherwise runs
+# all eight scripts on every status refresh, enabled or not
+set -g @tokyo-night-tmux_show_right_widgets "netspeed,git,path"
+set -g @tokyo-night-tmux_show_netspeed 1
+set -g @tokyo-night-tmux_show_git 1
+set -g @tokyo-night-tmux_show_path 1
+
 #switch panels
 bind k selectp -U # switch to panel Up
 bind j selectp -D # switch to panel Down
@@ -420,7 +427,13 @@ set -s theme terminal
 
 set-option -s escape-time 10
 
-set-option -g status-interval 1
+# Pass modified keys (Shift+Enter, Ctrl+Enter, ...) through to apps such as pi,
+# and ask the outer terminal for them
+set -g extended-keys on
+set -g extended-keys-format csi-u
+set -as terminal-features 'xterm*:extkeys'
+
+set-option -g status-interval 15
 # -- custom variables ----------------------------------------------------------
 
 # to define a custom #{foo} variable, define a POSIX shell function between the
