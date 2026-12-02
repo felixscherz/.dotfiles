@@ -1,0 +1,15 @@
+{
+  "syncClaudeAiSkills": false,
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "html-communication": "off"
+  },
+  "autoMemoryEnabled": false,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true
+}

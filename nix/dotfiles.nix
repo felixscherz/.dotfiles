@@ -20,6 +20,8 @@ in
     "AGENTS.md".source = live "agents/config/AGENTS.md";
     ".claude/CLAUDE.md".source = live "agents/config/AGENTS.md";
     ".claude/mcp".source = live "claude/config/mcp";
+    # Claude Code rewrites settings.json from /config and permission prompts.
+    ".claude/settings.json".source = live "claude/config/settings.json";
 
     ".gitconfig".source = ../packages/git/config/.gitconfig;
     ".gitignore".source = ../packages/git/config/dot-gitignore;
