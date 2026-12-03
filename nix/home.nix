@@ -24,6 +24,10 @@ in
     package = pkgs.jdk21;
   };
 
+  # Runs as a launchd agent on macOS and a systemd user service on Linux,
+  # and puts syncthing on PATH.
+  services.syncthing.enable = true;
+
   home.packages =
     with pkgs;
     [
@@ -105,9 +109,6 @@ in
       ffmpeg
 
       # misc
-      # Not started as a service: it was not running under Homebrew.
-      # Enable with services.syncthing.
-      syncthing
       watson
       bitwarden-cli
       llama-cpp
