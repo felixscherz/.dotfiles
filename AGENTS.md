@@ -28,7 +28,7 @@
 - `nix/darwin.nix` — macOS system: Nix settings, PATH, fonts, `system.defaults`, Homebrew taps, brews and casks. Cleanup is `zap`: anything installed with Homebrew but not listed here is removed on the next switch
 - `nix/home.nix` — user packages from nixpkgs, shared by macOS and Linux
 - `nix/zsh.nix` — session variables, PATH, and zsh with oh-my-zsh and plugins
-- `nix/dotfiles.nix` — links `packages/<name>/config/` files into `$HOME`. `live` links point into this checkout, so edits apply at once; the rest are store copies that change on the next switch. A new file needs an entry here
+- `nix/dotfiles.nix` — links `packages/<name>/config/` files into `$HOME`. Every link points into this checkout, so edits apply at once; a switch is only needed to add or remove a link. A new file needs an entry here
 - `packages/<name>/config/` — the config files themselves, laid out as under `$HOME`
-- `packages/private/` — ignored local clone of the private repo. Home-manager reads the `private` flake input, so changes there need a push and `nix flake update private`
+- `packages/private/` — ignored local clone of the private repo, which the dotfile links point into, so edits apply at once. Clone it before the first switch on a new machine. The private git file names still come from the `private` flake input, so a new file there needs a push and `nix flake update private`
 - Flakes only see git-tracked files: `git add` new files before building

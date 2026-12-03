@@ -1,8 +1,9 @@
 # Dotfiles, linked by home-manager in place of stow.
 #
-# `live` links point into this checkout, so edits land in the repo at once,
-# as with stow. Use them for configs edited often or rewritten by their app.
-# The rest are copies in the Nix store and change on the next rebuild.
+# Every link points into this checkout, so edits land at once, as with stow.
+# Rebuild only to add or remove a link.
+# Private files link into packages/private, the local clone of the private repo:
+# edits there apply at once too, and a fresh machine needs that clone before switching.
 {
   config,
   lib,
@@ -13,7 +14,11 @@
 let
   repo = "${config.home.homeDirectory}/workspaces/personal/.dotfiles";
   live = path: config.lib.file.mkOutOfStoreSymlink "${repo}/packages/${path}";
-  privateGitDir = "${private}/git/.config/git";
+  livePrivate = path: live "private/${path}";
+  # The names come from the flake input, because pure evaluation cannot read the
+  # local clone, and listing them here would publish them.
+  # A new private git file therefore needs a push and `nix flake update private`.
+  privateGitNames = builtins.attrNames (builtins.readDir "${private}/git/.config/git");
 in
 {
   home.file = {
@@ -23,15 +28,15 @@ in
     # Claude Code rewrites settings.json from /config and permission prompts.
     ".claude/settings.json".source = live "claude/config/settings.json";
 
-    ".gitconfig".source = ../packages/git/config/.gitconfig;
-    ".gitignore".source = ../packages/git/config/dot-gitignore;
-    ".tmux.conf".source = ../packages/tmux/config/.tmux.conf;
-    ".tmux.conf.local".source = ../packages/tmux/config/.tmux.conf.local;
-    ".local/scripts".source = ../packages/bin/config/.local/scripts;
+    ".gitconfig".source = live "git/config/.gitconfig";
+    ".gitignore".source = live "git/config/dot-gitignore";
+    ".tmux.conf".source = live "tmux/config/.tmux.conf";
+    ".tmux.conf.local".source = live "tmux/config/.tmux.conf.local";
+    ".local/scripts".source = live "bin/config/.local/scripts";
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-    ".skhdrc".source = ../packages/skhd/config/.skhdrc;
-    ".finicky.js".source = "${private}/finicky/.finicky.js";
+    ".skhdrc".source = live "skhd/config/.skhdrc";
+    ".finicky.js".source = livePrivate "finicky/.finicky.js";
   };
 
   xdg.configFile = {
@@ -45,13 +50,13 @@ in
     "opencode/agents".source = live "opencode/config/agents";
     "opencode/AGENTS.md".source = live "agents/config/AGENTS.md";
 
-    "kitty".source = ../packages/kitty/config/.config/kitty;
+    "kitty".source = live "kitty/config/.config/kitty";
     # Watson writes frames and state next to its config, so link only the config file.
-    "watson/config".source = ../packages/watson/config/.config/watson/config;
+    "watson/config".source = live "watson/config/.config/watson/config";
 
     # The whole directory, not the file: stow left ~/.config/zsh as a link into the
     # submodule, and home-manager must replace that link rather than write through it.
-    "zsh".source = "${private}/zsh/.config/zsh";
+    "zsh".source = livePrivate "zsh/.config/zsh";
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     "aerospace".source = live "aerospace/config/.config/aerospace";
@@ -60,7 +65,7 @@ in
     "karabiner".source = live "karabiner/config/.config/karabiner";
   }
   # Work identities and URL rewrites, included by .gitconfig.
-  // lib.mapAttrs' (
-    name: _: lib.nameValuePair "git/${name}" { source = "${privateGitDir}/${name}"; }
-  ) (builtins.readDir privateGitDir);
+  // lib.genAttrs' privateGitNames (
+    name: lib.nameValuePair "git/${name}" { source = livePrivate "git/.config/git/${name}"; }
+  );
 }
