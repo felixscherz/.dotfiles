@@ -66,8 +66,9 @@ in
       # languages and build tools
       llvm
       llvmPackages.clang-tools
-      uv
       nodejs_24
+      # uv is not here: it installs itself into ~/.local/bin
+      # (curl -LsSf https://astral.sh/uv/install.sh | sh), so `uv self update` works.
       # rustup still manages the toolchains in ~/.rustup.
       rustup
       go
