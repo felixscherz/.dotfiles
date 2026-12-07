@@ -402,7 +402,10 @@ set -g @tokyo-night-tmux_window_id_style none
 
 # Right-hand widgets: list only the ones shown, since the theme otherwise runs
 # all eight scripts on every status refresh, enabled or not
-set -g @tokyo-night-tmux_show_right_widgets "netspeed,git,path"
+# The theme reads this list from `tmux show -g`, which quotes it because of the
+# "#" in the stk widget, and does not strip the quotes. The "_" entries at both
+# ends take the quotes; the theme skips them as unknown widgets.
+set -g @tokyo-night-tmux_show_right_widgets "_,#(stk ls --short),netspeed,git,path,_"
 set -g @tokyo-night-tmux_show_netspeed 1
 set -g @tokyo-night-tmux_show_git 1
 set -g @tokyo-night-tmux_show_path 1
@@ -461,4 +464,14 @@ set-option -g status-interval 15
 # "$@"
 # # /!\ do not remove the previous line
 
-bind-key S new-session
+# -- stk: work through blocked agent sessions (prefix Q) -----------------------
+# Test drive: sourced from the stk checkout until it is shipped another way.
+source-file -q ~/workspaces/personal/stk/contrib/stk.tmux.conf
+
+# Direct keys for the frequent actions, so they skip the stk key table:
+# n and p cycle through the current stack (replacing next and previous window).
+# Output goes to a message, not view mode over the pane (e.g. "main is empty")
+bind-key n run-shell 'msg=$(stk cycle 2>&1); [ -z "$msg" ] || tmux display-message -l "$msg"'
+bind-key p run-shell 'msg=$(stk cycle --reverse 2>&1); [ -z "$msg" ] || tmux display-message -l "$msg"'
+bind-key W display-popup -E "stack=\$(stk ls | fzf --prompt='work stack> ' | sed 's/^..//' | awk '{print \$1}') && [ -n \"\$stack\" ] && stk work \"\$stack\""
+bind-key v switch-client -T stk \; display-message "stk: w work  x pop  s show  a assign"
