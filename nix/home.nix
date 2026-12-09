@@ -3,6 +3,7 @@
   lib,
   pkgs,
   user,
+  ocenv,
   ...
 }:
 let
@@ -110,6 +111,7 @@ in
       ffmpeg
 
       # misc
+      ocenv.packages.${pkgs.stdenv.hostPlatform.system}.default
       watson
       bitwarden-cli
       llama-cpp

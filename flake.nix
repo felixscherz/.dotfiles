@@ -11,6 +11,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # opencode with a separate environment and server per workspace.
+    ocenv = {
+      url = "github:felixscherz/ocenv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Work-specific overlay, kept out of this public repo.
     private = {
       url = "git+ssh://git@github.com/felixscherz/private.git?ref=main";
@@ -23,6 +28,7 @@
       nixpkgs,
       nix-darwin,
       home-manager,
+      ocenv,
       private,
       ...
     }:
@@ -32,7 +38,7 @@
     {
       darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
-        specialArgs = { inherit user private; };
+        specialArgs = { inherit user ocenv private; };
         modules = [
           ./nix/darwin.nix
           home-manager.darwinModules.home-manager
@@ -42,7 +48,7 @@
             # Move aside real files home-manager would replace. Symlinks are not moved:
             # a differing one, such as a leftover stow link, fails activation.
             home-manager.backupFileExtension = "before-home-manager";
-            home-manager.extraSpecialArgs = { inherit user private; };
+            home-manager.extraSpecialArgs = { inherit user ocenv private; };
             home-manager.users.${user} = import ./nix/home.nix;
           }
         ];
@@ -54,7 +60,7 @@
           system = "x86_64-linux";
           config.allowUnfree = true;
         };
-        extraSpecialArgs = { inherit user private; };
+        extraSpecialArgs = { inherit user ocenv private; };
         modules = [
           ./nix/home.nix
           { programs.home-manager.enable = true; }

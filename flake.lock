@@ -56,6 +56,26 @@
         "type": "github"
       }
     },
+    "ocenv": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796837608,
+        "narHash": "sha256-jYZ7ACmkUFRR/oSTVFvI4sXOqZ7QqozTQ/TedJ48wy8=",
+        "owner": "felixscherz",
+        "repo": "ocenv",
+        "rev": "a93b3fe656ecc3cf514f9ab1f8304c86a4b8504a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "felixscherz",
+        "repo": "ocenv",
+        "type": "github"
+      }
+    },
     "private": {
       "flake": false,
       "locked": {
@@ -78,6 +98,7 @@
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "ocenv": "ocenv",
         "private": "private"
       }
     }

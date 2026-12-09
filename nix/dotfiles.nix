@@ -54,6 +54,9 @@ in
     # Watson writes frames and state next to its config, so link only the config file.
     "watson/config".source = live "watson/config/.config/watson/config";
 
+    # Workspace list for ocenv; it names customer workspaces, so it lives in the private repo.
+    "ocenv/workspaces.toml".source = livePrivate "ocenv/.config/ocenv/workspaces.toml";
+
     # The whole directory, not the file: stow left ~/.config/zsh as a link into the
     # submodule, and home-manager must replace that link rather than write through it.
     "zsh".source = livePrivate "zsh/.config/zsh";
