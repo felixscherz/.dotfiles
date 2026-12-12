@@ -1,6 +1,6 @@
 return {
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		cmd = "Mason",
 		config = function(_, opts)
 			require("mason").setup(opts)
@@ -18,10 +18,10 @@ return {
 			max_concurrent_installers = 4,
 		},
 	}, -- simple to use language server installer
-	{ "williamboman/mason-lspconfig.nvim" },
+	{ "mason-org/mason-lspconfig.nvim" },
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		dependencies = { "williamboman/mason.nvim" },
+		dependencies = { "mason-org/mason.nvim" },
 		event = "VimEnter",
 		config = function()
 			require("mason-tool-installer").setup({

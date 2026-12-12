@@ -1,7 +1,6 @@
 return {
-	"echasnovski/mini.nvim",
+	"nvim-mini/mini.nvim",
 	config = function()
-		require("mini.comment").setup()
 		require("mini.surround").setup()
 
 		local diff_base = require("custom.diff_base")

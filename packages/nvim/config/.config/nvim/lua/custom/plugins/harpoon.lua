@@ -5,7 +5,7 @@ return {
 		require("harpoon").setup()
 		local wk = require("which-key")
 		wk.add({
-			name = "harpoon",
+			{ "<leader>m", group = "harpoon" },
 			{
 				"<leader>ma",
 				function()

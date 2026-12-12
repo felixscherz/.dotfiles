@@ -6,7 +6,7 @@ end
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup("highlight_yank"),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
 
@@ -29,12 +29,12 @@ vim.filetype.add({
 })
 
 vim.filetype.add({
-	pattern = { [".*/tasks/.*.yml"] = "yaml.ansible", [".*\\.dotfiles/main.yml"] = "yaml.ansible" },
+	pattern = { [".*/tasks/.*.yml"] = "yaml.ansible" },
 })
 
 --fix terraform and hcl comment string
 vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("FixTerraformCommentString", { clear = true }),
+	group = vim.api.nvim_create_augroup("custom_terraform_commentstring", { clear = true }),
 	callback = function(ev)
 		vim.bo[ev.buf].commentstring = "# %s"
 	end,
@@ -48,7 +48,7 @@ vim.filetype.add({
 })
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-	group = vim.api.nvim_create_augroup("Jinja2PythonDetect", { clear = true }),
+	group = vim.api.nvim_create_augroup("custom_jinja2_python_detect", { clear = true }),
 	pattern = { "*.py.j2", "*.py.jinja2" },
 	callback = function(args)
 		vim.opt_local.filetype = "py.j2"

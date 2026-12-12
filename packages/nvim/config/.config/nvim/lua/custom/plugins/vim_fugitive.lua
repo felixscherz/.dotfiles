@@ -1,7 +1,6 @@
 return {
 	"tpope/vim-fugitive",
 	event = { "BufReadPre", "BufNewFile" },
-	enabled = true,
 	cmd = "Git",
 	keys = { "<leader>g" },
 	config = function()
@@ -12,7 +11,7 @@ return {
 		end
 
 		wk.add({
-			name = "git",
+			{ "<leader>g", group = "git" },
 			{ "<leader>gpu", ":Git push<CR>", desc = "git push" },
 			{ "<leader>gpd", ":Git pull<CR>", desc = "git pull" },
 			{ "<leader>gc", ":Git commit<CR>", desc = "git commit" },

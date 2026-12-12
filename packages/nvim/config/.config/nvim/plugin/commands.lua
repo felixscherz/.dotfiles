@@ -1,8 +1,3 @@
--- to show whitespace using :set list, disable with :set nolist
-vim.cmd([[
-set listchars=eol:¬,tab:>·,trail:~,extends:>,precedes:<,space:␣
-]])
-
 local function dump_lsp_config()
 	local output = vim.inspect(vim.lsp.get_clients())
 	local lines = vim.split(output, "\n")

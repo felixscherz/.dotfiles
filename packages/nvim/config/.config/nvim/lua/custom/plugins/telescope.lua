@@ -1,4 +1,3 @@
-local data = assert(vim.fn.stdpath("data")) --[[@as string]]
 return {
 	"nvim-telescope/telescope.nvim",
 	dependencies = {
@@ -7,8 +6,7 @@ return {
 		-- `make` must be installed: it builds the native fzf sorter below
 		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 		"davvid/telescope-git-grep.nvim",
-		"nvim-telescope/telescope-smart-history.nvim",
-		"kkharji/sqlite.lua",
+		"nvim-telescope/telescope-ui-select.nvim",
 	},
 	cmd = "Telescope",
 	keys = { "<leader>f" },
@@ -30,21 +28,26 @@ return {
 				diff_plugin = "fugitive",
 			},
 			fzf = {},
-			history = {
-				path = vim.fs.joinpath(data, "telescope_history.sqlite3"),
-				limit = 100,
-			},
 			git_grep = {
 				regex = "extended",
 			},
 		},
 	},
+	init = function()
+		-- vim.ui.select (code actions etc.) opens in telescope; the first call loads it,
+		-- and loading the ui-select extension replaces this stub
+		---@diagnostic disable-next-line: duplicate-set-field
+		vim.ui.select = function(...)
+			require("telescope")
+			return vim.ui.select(...)
+		end
+	end,
 	config = function(_, opts)
 		require("telescope").load_extension("advanced_git_search")
 		require("telescope").setup(opts)
 		require("telescope").load_extension("fzf")
-		-- require("telescope").load_extension("smart_history")
 		require("telescope").load_extension("git_grep")
+		require("telescope").load_extension("ui-select")
 		local wk = require("which-key")
 		wk.add({
 
@@ -105,7 +108,7 @@ return {
 					-- "Failed to spawn process: ENOENT" from git.
 					local dir = vim.fn.expand("%:p:h")
 					if vim.fn.isdirectory(dir) == 0 then
-						dir = vim.loop.cwd()
+						dir = vim.uv.cwd()
 					end
 					require("git_grep").live_grep({ cwd = dir })
 				end,

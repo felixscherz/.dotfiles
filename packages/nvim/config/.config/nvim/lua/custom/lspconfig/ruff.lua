@@ -1,13 +1,6 @@
 ---@type vim.lsp.Config
 return {
-	root_dir = vim.fs.root(0, {
-		"pyproject.toml",
-		"ruff.toml",
-		".ruff.toml",
-		"setup.py",
-		"setup.cfg",
-		".git",
-	}),
+	root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", "setup.py", "setup.cfg", ".git" },
 	init_options = {
 		settings = {
 			format = {

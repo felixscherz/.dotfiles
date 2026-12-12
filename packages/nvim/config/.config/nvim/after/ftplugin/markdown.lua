@@ -1,1 +1,1 @@
-vim.opt.textwidth = 120
+vim.bo.textwidth = 120

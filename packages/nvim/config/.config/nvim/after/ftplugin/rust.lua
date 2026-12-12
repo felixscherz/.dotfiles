@@ -1,1 +1,1 @@
-vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+vim.bo.formatexpr = "v:lua.require'conform'.formatexpr()"

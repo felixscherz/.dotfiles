@@ -1,9 +1,11 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
 	build = ":TSUpdate",
-	event = { "BufReadPost", "BufNewFile" },
+	-- the main branch does not support lazy-loading
 	lazy = false,
 	opts = {
+		-- installed by config() below; setup() on the main branch only takes install_dir
 		ensure_installed = {
 			"lua",
 			"vim",
@@ -64,21 +66,19 @@ return {
 			"requirements",
 			"ssh_config",
 			"starlark",
-			"tmux",
 		},
 	},
 	config = function(_, opts)
-		require("nvim-treesitter").setup(opts)
+		require("nvim-treesitter").setup()
+		-- skips parsers that are already installed, so this is cheap on every start
+		require("nvim-treesitter").install(opts.ensure_installed)
 
 		vim.api.nvim_create_autocmd("FileType", {
 			group = vim.api.nvim_create_augroup("custom_treesitter_highlight", { clear = true }),
 			pattern = "*",
 			callback = function(ev)
-				local buf_name = vim.api.nvim_buf_get_name(ev.buf)
-				local file_size = vim.api.nvim_call_function("getfsize", { buf_name })
-				if file_size <= 256 * 1024 then
-					pcall(vim.treesitter.start, ev.buf)
-				end
+				-- no parser for the filetype (or snacks.bigfile set ft=bigfile): keep regex highlighting
+				pcall(vim.treesitter.start, ev.buf)
 			end,
 		})
 	end,

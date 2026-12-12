@@ -35,7 +35,7 @@ return {
 		local wk = require("which-key")
 
 		wk.add({
-			name = "neotest",
+			{ "<leader>nt", group = "neotest" },
 			{
 				"<leader>nto",
 				function()

@@ -1,12 +1,9 @@
 local options = {
-	nu = true,
 	number = true,
 	relativenumber = true,
-	hidden = true,
-	termguicolors = true,
 	swapfile = false,
 	backup = false,
-	updatetime = 50,
+	updatetime = 250,
 	smartindent = true,
 	tabstop = 4,
 	softtabstop = 4,
@@ -18,8 +15,6 @@ local options = {
 	wrap = false,
 	colorcolumn = "120",
 	conceallevel = 0,
-	hlsearch = true,
-	incsearch = true,
 	ignorecase = true,
 	smartcase = true,
 	winminwidth = 5,
@@ -27,6 +22,8 @@ local options = {
 	splitbelow = true,
 	showmatch = true,
 	modeline = true,
+	winborder = "rounded",
+	listchars = "eol:¬,tab:>·,trail:~,extends:>,precedes:<,space:␣",
 }
 
 for k, v in pairs(options) do
@@ -34,5 +31,3 @@ for k, v in pairs(options) do
 end
 
 vim.g.mapleader = " "
-
-vim.g.python3_host_prog = "~/.nvim-python3/bin/python3"
