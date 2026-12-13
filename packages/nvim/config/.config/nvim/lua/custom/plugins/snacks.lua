@@ -28,14 +28,5 @@ return {
 					and not vim.tbl_contains(excluded, vim.bo[buf].filetype)
 			end,
 		},
-		zen = {
-			toggles = { dim = false },
-			win = { height = 0, wo = { number = true } },
-		},
 	},
-	init = function()
-		vim.api.nvim_create_user_command("ZenMode", function()
-			Snacks.zen()
-		end, { desc = "Toggle zen mode" })
-	end,
 }
