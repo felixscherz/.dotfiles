@@ -74,6 +74,8 @@
       python = "python3";
       pip = "pip3";
       nvimty = "NVIM_USE_TY=1 nvim";
+      # Separate Brave instance without GPU acceleration, so Netflix DRM plays while DisplayLink runs.
+      brave-netflix = "open -na \"Brave Browser\" --args --user-data-dir=\"$HOME/.brave-netflix\" --disable-gpu https://www.netflix.com";
     };
 
     # Completion functions that tools drop into ~/.zfunc (e.g. rctx), found by compinit.
