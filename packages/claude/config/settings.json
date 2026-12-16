@@ -1,45 +1,18 @@
 {
-  "syncClaudeAiSkills": false,
-  "permissions": {
-    "defaultMode": "bypassPermissions"
-  },
-  "model": "opus",
-  "skillOverrides": {
-    "html-communication": "off"
+  "agentPushNotifEnabled": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
   "autoMemoryEnabled": false,
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
-  "switchModelsOnFlag": true,
-  "agentPushNotifEnabled": true,
   "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "stk push --hook"
-          }
-        ]
-      }
-    ],
     "Notification": [
       {
-        "matcher": "permission_prompt|elicitation_dialog",
         "hooks": [
           {
-            "type": "command",
-            "command": "stk push --hook"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "stk pop --hook"
+            "command": "/Users/felixscherz/.cargo/bin/dk hook claude",
+            "timeout": 5,
+            "type": "command"
           }
         ]
       }
@@ -48,15 +21,54 @@
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "stk pop --hook"
+            "command": "/Users/felixscherz/.cargo/bin/dk hook claude",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/felixscherz/.cargo/bin/dk hook claude",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "AskUserQuestion"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/felixscherz/.cargo/bin/dk hook claude",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/felixscherz/.cargo/bin/dk hook claude",
+            "timeout": 5,
+            "type": "command"
           }
         ]
       }
     ]
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+  "model": "opus",
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "switchModelsOnFlag": true,
+  "syncClaudeAiSkills": false,
+  "theme": "dark"
 }
