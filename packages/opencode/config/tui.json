@@ -4,4 +4,7 @@
   "scroll_acceleration": {
     "enabled": true
   },
+  "plugin": [
+    "file:///Users/felixscherz/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ],
 }
