@@ -11,7 +11,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # opencode with a separate environment and server per workspace.
+    # opencode in an isolated profile; installed as the `opencode` command too.
     ocenv = {
       url = "github:felixscherz/ocenv";
       inputs.nixpkgs.follows = "nixpkgs";

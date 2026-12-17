@@ -8,6 +8,7 @@
 }:
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  ocenvPkg = ocenv.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   imports = [
@@ -18,6 +19,10 @@ in
   home.username = user;
   home.homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
   home.stateVersion = "26.05";
+
+  # `opencode` is ocenv, which picks a profile and runs the real opencode from ~/.opencode/bin.
+  # ~/.local/bin comes before ~/.opencode/bin on PATH; a link in the profile's bin would not.
+  home.file.".local/bin/opencode".source = "${ocenvPkg}/bin/ocenv";
 
   # Sets JAVA_HOME.
   programs.java = {
@@ -111,7 +116,7 @@ in
       ffmpeg
 
       # misc
-      ocenv.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ocenvPkg
       watson
       bitwarden-cli
       llama-cpp

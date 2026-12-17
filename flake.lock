@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796837608,
-        "narHash": "sha256-jYZ7ACmkUFRR/oSTVFvI4sXOqZ7QqozTQ/TedJ48wy8=",
+        "lastModified": 1797514905,
+        "narHash": "sha256-xiFrgfcFWCeXw0BVurrvwZ0ecZzXdaqnXWOwmsxA02c=",
         "owner": "felixscherz",
         "repo": "ocenv",
-        "rev": "a93b3fe656ecc3cf514f9ab1f8304c86a4b8504a",
+        "rev": "a2ea74ca1d88ee14903fb46d695dac9c45517158",
         "type": "github"
       },
       "original": {
