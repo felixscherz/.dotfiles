@@ -49,6 +49,7 @@
       "nikitabobko/tap"
       "jackielii/tap"
       "sourcemeta/apps"
+      "stablyai/orca"
       # Own tap (yaait); nothing installed from it, kept so cleanup does not untap it.
       "felixscherz/tap"
     ];
@@ -87,6 +88,7 @@
       "obs"
       "obsidian"
       "ollama-app"
+      "stablyai/orca/orca"
       "podman-desktop"
       "slippi-dolphin"
       "sonarqube-cli"
