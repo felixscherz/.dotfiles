@@ -39,6 +39,9 @@ in
     ".finicky.js".source = livePrivate "finicky/.finicky.js";
   };
 
+  # Not in ~/.config/zsh: that whole directory links into the private repo.
+  xdg.dataFile."zsh/functions.zsh".source = live "zsh/config/functions.zsh";
+
   xdg.configFile = {
     "nvim".source = live "nvim/config/.config/nvim";
     "ghostty".source = live "ghostty/config/.config/ghostty";

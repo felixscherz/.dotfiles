@@ -1,4 +1,5 @@
-# Login environment and interactive zsh, in place of .zprofile, zprofile.d and antigen.
+# Login environment and interactive zsh: generates .zshenv, .zprofile and .zshrc.
+# Shell functions live in packages/zsh/config/functions.zsh.
 {
   config,
   lib,
@@ -11,9 +12,7 @@
     EDITOR = "nvim";
     MANPAGER = "nvim +Man!";
     WATSON_DIR = "${config.xdg.configHome}/watson";
-    PIPX_HOME = "${config.home.homeDirectory}/.local/share/pipx";
     PIP_REQUIRE_VIRTUALENV = "true";
-    BUN_INSTALL = "${config.home.homeDirectory}/.bun";
     HOMEBREW_NO_ENV_HINTS = "1";
     # Nix's Node lives in the read-only store, so global npm installs go here.
     NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.local/share/npm";
@@ -26,7 +25,6 @@
     "$HOME/.local/share/npm/bin"
     "$HOME/.cargo/bin"
     "$HOME/go/bin"
-    "$HOME/.bun/bin"
     "$HOME/.opencode/bin"
     "$HOME/.local/share/sonarqube-cli/bin"
   ]
@@ -51,12 +49,7 @@
     oh-my-zsh = {
       enable = true;
       theme = "robbyrussell";
-      plugins = [
-        "git"
-        "pip"
-        "jsontools"
-        "web-search"
-      ];
+      plugins = [ "git" ];
     };
     plugins = [
       {
@@ -68,63 +61,41 @@
 
     shellAliases = {
       man = "MANWIDTH=$((COLUMNS > 120 ? 120 : COLUMNS)) man";
-      cdfd = "change_directory_fuzzy";
       gitroot = "cd $(git rev-parse --show-toplevel)";
       python = "python3";
       pip = "pip3";
-      nvimty = "NVIM_USE_TY=1 nvim";
       # Separate Brave instance without GPU acceleration, so Netflix DRM plays while DisplayLink runs.
       brave-netflix = "open -na \"Brave Browser\" --args --user-data-dir=\"$HOME/.brave-netflix\" --disable-gpu https://www.netflix.com";
     };
 
-    # Completion functions that tools drop into ~/.zfunc (e.g. rctx), found by compinit.
-    completionInit = ''
-      fpath+=~/.zfunc
-      autoload -U compinit && compinit
-    '';
+    history = {
+      size = 100000;
+      save = 100000;
+      # Record when each command ran.
+      extended = true;
+    };
 
-    initContent = ''
-      # zsh-vi-mode rebinds keys when it starts, so bind history search after it.
-      zvm_after_init_commands+=(
-        "bindkey '^[[A' history-substring-search-up"
-        "bindkey '^[[B' history-substring-search-down"
-      )
-      HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
-      zstyle ':history-substring-search:highlight' found 'fg=green,bold'
-      unsetopt autocd
+    initContent = lib.mkMerge [
+      # Before oh-my-zsh runs compinit: completion functions that tools drop into
+      # ~/.zfunc (e.g. rctx). home-manager ignores completionInit when oh-my-zsh is on.
+      (lib.mkOrder 550 ''
+        fpath+=(~/.zfunc)
+      '')
+      ''
+        # zsh-vi-mode rebinds keys when it starts, so bind history search after it.
+        zvm_after_init_commands+=(
+          "bindkey '^[[A' history-substring-search-up"
+          "bindkey '^[[B' history-substring-search-down"
+        )
+        HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
+        zstyle ':history-substring-search:highlight' found 'fg=green,bold'
+        unsetopt autocd
 
-      [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+        source ~/.local/share/zsh/functions.zsh
 
-      bw-init() {
-        if [ -z "$BW_SESSION" ]; then
-          export BW_SESSION=$(bw unlock --raw)
-        else
-          echo "Bitwarden session already set!"
-        fi
-      }
-
-      change_directory_fuzzy() {
-        local new_dir
-        new_dir=$(find * -type d -maxdepth 4 | fzf)
-        [ -n "$new_dir" ] && cd "$new_dir"
-      }
-
-      # Go to the worktree that has a PR's branch checked out, or check the PR out here.
-      # Avoids "already checked out at ..." errors when an agent's worktree holds the branch.
-      prco() {
-        local branch wt
-        branch=$(gh pr view "$1" --json headRefName -q .headRefName) || return
-        wt=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" \
-          '/^worktree /{p=substr($0,10)} $0=="branch "b{print p}')
-        if [[ -n $wt ]]; then cd "$wt"; else gh pr checkout "$1"; fi
-      }
-
-      fws_to_form_data() {
-        jq '. | to_entries | map("-F \(.key)=\(.value)") | .[]' -r
-      }
-
-      # Work-specific shell config from the private flake input.
-      [[ -r ~/.config/zsh/private.zsh ]] && source ~/.config/zsh/private.zsh
-    '';
+        # Work-specific shell config from the private repo.
+        [[ -r ~/.config/zsh/private.zsh ]] && source ~/.config/zsh/private.zsh
+      ''
+    ];
   };
 }
