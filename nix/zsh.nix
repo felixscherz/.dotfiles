@@ -96,8 +96,6 @@
 
       [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-      eval "$(dk shell-init zsh)"
-
       bw-init() {
         if [ -z "$BW_SESSION" ]; then
           export BW_SESSION=$(bw unlock --raw)
