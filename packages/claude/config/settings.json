@@ -5,6 +5,7 @@
     "pr": ""
   },
   "autoMemoryEnabled": false,
+  "cleanupPeriodDays": 36500,
   "hooks": {
     "UserPromptSubmit": [
       {
