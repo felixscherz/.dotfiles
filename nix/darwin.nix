@@ -93,6 +93,7 @@
       "slippi-dolphin"
       "sonarqube-cli"
       "spotify"
+      "t3-code"
       "tailscale-app"
       "visual-studio-code"
     ];
