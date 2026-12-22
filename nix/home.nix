@@ -119,7 +119,6 @@ in
       ocenvPkg
       watson
       bitwarden-cli
-      llama-cpp
     ]
     ++ lib.optionals isDarwin [
       duti

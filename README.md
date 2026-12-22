@@ -43,8 +43,6 @@ because live-edited configs link into that checkout.
 
 - [opencode](https://opencode.ai), which updates itself:
   `curl -fsSL https://opencode.ai/install | bash`
-- [kitty](https://sw.kovidgoyal.net/kitty/) on macOS:
-  `curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n`
 - A default Python: `uv python install --default 3.13`
 - Rust toolchains: `rustup default stable`
 

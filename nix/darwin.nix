@@ -54,10 +54,9 @@
       "felixscherz/tap"
     ];
     # podman manages its VM through Homebrew's vfkit and gvproxy.
-    # ollama and tailscale: CLIs next to their app casks.
+    # tailscale: CLI next to its app cask.
     brews = [
       "podman"
-      "ollama"
       "tailscale"
     ];
     casks = [
@@ -87,7 +86,6 @@
       "lm-studio"
       "obs"
       "obsidian"
-      "ollama-app"
       "stablyai/orca/orca"
       "podman-desktop"
       "slippi-dolphin"

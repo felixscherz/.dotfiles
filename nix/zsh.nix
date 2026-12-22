@@ -31,7 +31,6 @@
     "$HOME/.local/share/sonarqube-cli/bin"
   ]
   ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-    "/Applications/kitty.app/Contents/MacOS"
     "/Applications/Obsidian.app/Contents/MacOS"
   ];
 

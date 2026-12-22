@@ -50,7 +50,6 @@ in
     "opencode/agents".source = live "opencode/config/agents";
     "opencode/AGENTS.md".source = live "agents/config/AGENTS.md";
 
-    "kitty".source = live "kitty/config/.config/kitty";
     # Watson writes frames and state next to its config, so link only the config file.
     "watson/config".source = live "watson/config/.config/watson/config";
 
